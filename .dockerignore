@@ -6,5 +6,6 @@ public
 .git
 coverage
 *.log
-
 exports/
+evidence/
+docs/

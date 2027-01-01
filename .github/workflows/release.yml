@@ -1,53 +1,137 @@
-name: Studio
-on: [push, pull_request, workflow_dispatch]
+name: Parallax
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency: parallax-${{ github.ref }}
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: stage, POSTGRES_PASSWORD: stage, POSTGRES_DB: stage }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U stage" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: npm}
+        with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run check
-      - run: npm run build && npm test
-      - run: node scripts/setup.cjs && docker build -t parallax:local . && docker compose up --no-build -d --wait
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
-      - if: always()
-        run: docker compose down
-  publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Formatting and types
+        run: npm run check
+      - name: Build client and API
+        run: npm run build
+      - name: Unit, service and browser tests
+        env:
+          TEST_DATABASE_URL: postgres://stage:stage@127.0.0.1:5432/stage
+          TEST_REDIS_URL: redis://127.0.0.1:6379
+        run: |
+          mkdir -p results
+          node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination=results/junit.xml tests/*.test.cjs
+      - name: Dependency inspection
+        run: |
+          npm audit --omit=dev --json > results/audit.json || true
+          npm audit --omit=dev --audit-level=critical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results, path: results }
+  stack:
     needs: verify
     runs-on: ubuntu-latest
-    permissions: {contents: read, packages: write}
-    outputs:
-      image: ${{ steps.image.outputs.ref }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - id: image
-        run: |
-          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build -t "$repo:$GITHUB_SHA" .
-          docker push "$repo:$GITHUB_SHA"
-          echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
-  deploy:
-    if: vars.ENABLE_RELEASE == 'yes'
-    needs: publish
-    runs-on: [self-hosted, parallax]
-    environment: studio
-    concurrency: parallax-release
+    permissions: { contents: write, packages: write }
+    outputs: { digest: "${{ steps.push.outputs.digest }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22}
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build
+      - name: Build one immutable image
+        run: |
+          docker build --build-arg RELEASE=$GITHUB_SHA -t parallax:local .
+          node scripts/setup.cjs
+      - name: Scan the image
+        continue-on-error: true
+        run: |
+          mkdir -p evidence/stack
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --quiet \
+            --severity HIGH,CRITICAL --ignore-unfixed --format table parallax:local > evidence/stack/image-scan.txt
+      - name: Start the stack
+        run: |
+          docker compose up -d --no-build
+          curl -fsS --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:8080/health
+      - name: Rehearse and run the Postman collection
+        run: |
+          set -a; . ./.env; set +a
+          BASE_URL=http://127.0.0.1:8080 node scripts/rehearsal.cjs
+          mkdir -p evidence/stack
+          npx --yes newman@6 run ops/Parallax.postman_collection.json --env-var base=http://127.0.0.1:8080 \
+            --env-var directorPassword=$DIRECTOR_PASSWORD --env-var operatorPassword=$OPERATOR_PASSWORD \
+            --env-var criticPassword=$CRITIC_PASSWORD --color off --disable-unicode > evidence/stack/postman.txt
+          tail -25 evidence/stack/postman.txt
+      - name: Load, lost replica, cache, alert and restore exercises
+        run: bash ops/evidence.sh
+      - run: docker compose down -v
+        if: always()
+      - name: Promote one image, then refuse a broken release
+        run: |
+          export RELEASE_DIR=$RUNNER_TEMP/releases IMAGE=parallax:$GITHUB_SHA
+          docker tag parallax:local $IMAGE
+          {
+            TARGET=staging bash ops/release.sh
+            docker compose -p parallax-staging --env-file $RELEASE_DIR/staging/.env down -v
+            TARGET=examination bash ops/release.sh
+            count() { docker compose -p parallax-examination --env-file $RELEASE_DIR/examination/.env exec -T db \
+              psql -U stage -Atc "select count(*), coalesce(md5(string_agg(key, ',' order by seq) filter (where seq <= 19)), '') from decision"; }
+            echo "records before: $(count)"
+            printf 'FROM %s\nCMD ["node","-e","process.exit(1)"]\n' $IMAGE | docker build -q -t parallax:broken -
+            if IMAGE=parallax:broken TARGET=examination bash ops/release.sh; then echo "a broken release was accepted"; exit 1; fi
+            echo "records after rollback: $(count)"
+            curl -fsS http://127.0.0.1:8280/health
+          } > evidence/stack/release.txt 2>&1 || { cat evidence/stack/release.txt; exit 1; }
+          grep -vE 'Container|Network|Volume' evidence/stack/release.txt
+      - name: Publish the tested image
+        id: push
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag parallax:local $repo:$GITHUB_SHA
+          docker push $repo:$GITHUB_SHA
+          ref=$(docker inspect --format='{{index .RepoDigests 0}}' $repo:$GITHUB_SHA)
+          echo "digest=$ref" >> "$GITHUB_OUTPUT"
+          echo "commit $GITHUB_SHA image $ref run $GITHUB_RUN_ID" | tee evidence/stack/release-record.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: stack-evidence, path: evidence/stack }
+      - name: Keep the evidence on its own branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          cp -r evidence/stack $RUNNER_TEMP/stack
+          git switch --orphan evidence
+          git clean -fdxq
+          mv $RUNNER_TEMP/stack stack
+          git add stack
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Evidence for $GITHUB_SHA"
+          git push -f origin evidence
+  # A separately approved step: add reviewers to the examination environment
+  # and register a runner labelled parallax before setting ENABLE_RELEASE.
+  examination:
+    if: vars.ENABLE_RELEASE == 'yes' && github.ref == 'refs/heads/main'
+    needs: stack
+    runs-on: [self-hosted, parallax]
+    environment: examination
+    steps:
+      - uses: actions/checkout@v4
       - run: bash ops/release.sh
         env:
-          IMAGE: ${{ needs.publish.outputs.image }}
+          IMAGE: ${{ needs.stack.outputs.digest }}
+          TARGET: examination
           RELEASE_DIR: ${{ vars.RELEASE_DIR }}
