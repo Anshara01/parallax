@@ -1,82 +1,127 @@
+// The life of one show: who may do what, and what each decision changes.
 import {
   BadRequestException,
   ConflictException,
   ForbiddenException,
 } from "@nestjs/common";
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
+  IsIn,
+  IsInt,
   IsString,
   Length,
   Matches,
+  Max,
   Min,
-  IsOptional,
-  IsInt,
-  IsIn,
-  IsArray,
+  ValidateIf,
 } from "class-validator";
-import { Position, score, analyse, inspect } from "./stage";
+import {
+  Position,
+  Score,
+  analyse,
+  perform,
+  score,
+  model,
+  start,
+} from "./stage";
+import { Planner } from "./planner";
+
+const ROLES = ["director", "operator", "critic"];
 export class Login {
-  @IsIn(["director", "operator", "critic"]) name!: string;
+  @IsIn(ROLES) name!: string;
   @IsString() @Length(8, 120) password!: string;
 }
+const has = (v: unknown) => v !== undefined;
 export class Command {
   @Matches(/^[A-Za-z0-9_-]{1,80}$/) key!: string;
   @IsInt() @Min(0) version!: number;
   @IsIn(["open", "queue", "record", "submit", "publish"]) action!: string;
-  @IsOptional() @IsArray() @IsInt({ each: true }) target?: number[];
-  @IsOptional() @IsInt() @Min(-1) stall?: number;
+  @ValidateIf((c, v) => c.action === "queue" || has(v))
+  @IsArray()
+  @ArrayMinSize(2)
+  @ArrayMaxSize(4)
+  @IsInt({ each: true })
+  target?: number[];
+  @ValidateIf((c, v) => c.action === "record" || has(v))
+  @IsInt()
+  @Min(-1)
+  @Max(3)
+  stall?: number;
 }
 export type State = Position & {
   phase: string;
   version: number;
   pending: number[];
 };
-export function opening(): State {
-  return {
-    phase: "Dark",
-    version: 0,
-    pending: [],
-    tick: 0,
-    cells: score.home,
-    energy: 0,
-    loss: 0,
-    fault: false,
-  };
+export function opening(s: Score = score): State {
+  return { phase: "Dark", version: 0, pending: [], ...start(s) };
 }
-export function decide(before: State, c: Command, actor: string) {
-  const role =
-    c.action === "record"
-      ? "operator"
-      : c.action === "publish"
-        ? "critic"
-        : "director";
-  if (role !== actor) throw new ForbiddenException();
+/** Data that does not belong to the chosen action is malformed. */
+export function checkPayload(c: Command) {
+  if ((c.action === "queue") !== has(c.target))
+    throw new BadRequestException("target belongs to queue only");
+  if ((c.action === "record") !== has(c.stall))
+    throw new BadRequestException("stall belongs to record only");
+}
+const AUTHORITY: Record<string, string> = {
+  record: "operator",
+  publish: "critic",
+};
+export const roleFor = (action: string) => AUTHORITY[action] ?? "director";
+
+const shared = new Planner(score, model);
+/** Pure: returns the next state, or throws and changes nothing. */
+export function decide(
+  before: State,
+  c: Command,
+  actor: string,
+  planner: Planner = shared,
+): State {
+  checkPayload(c);
+  if (roleFor(c.action) !== actor)
+    throw new ForbiddenException(
+      c.action + " belongs to the " + roleFor(c.action),
+    );
   if (c.version !== before.version)
-    throw new ConflictException("Version conflict");
+    throw new ConflictException(
+      "Version conflict: the show is at version " + before.version,
+    );
   const s = structuredClone(before);
-  if (s.phase === "Dark" && c.action === "open") s.phase = "Live";
-  else if (s.phase === "Live" && c.action === "queue") {
-    if (!c.target || !inspect(s, c.target))
-      throw new BadRequestException("Invalid target");
-    s.pending = c.target;
+  const last = s.tick === planner.H;
+  if (s.phase === "Dark" && c.action === "open") {
+    if (!planner.solve())
+      throw new ConflictException("This score cannot be guaranteed");
+    s.phase = "Live";
+  } else if (s.phase === "Live" && c.action === "queue" && !last) {
+    const r = perform(planner.score, planner.model, s, c.target!);
+    if (!r.legal)
+      throw new BadRequestException("Invalid target: " + r.reasons[0]);
+    if (!planner.admissible(s, c.target!))
+      throw new ConflictException(
+        r.reasons.length
+          ? "Refused: " + r.reasons.join("; ")
+          : "Refused: a permitted stall would lose the show",
+      );
+    s.pending = c.target!;
     s.phase = "Pending";
   } else if (s.phase === "Pending" && c.action === "record") {
-    const next = inspect(s, s.pending, c.stall);
-    if (!next) throw new BadRequestException("Invalid frame");
-    Object.assign(s, next);
+    const r = perform(planner.score, planner.model, s, s.pending, c.stall);
+    if (!r.frame || r.reasons.length)
+      throw new BadRequestException("Invalid outcome: " + r.reasons[0]);
+    Object.assign(s, r.frame);
     s.pending = [];
     s.phase = "Live";
-  } else if (
-    s.phase === "Live" &&
-    c.action === "submit" &&
-    s.tick === score.haze.length
-  )
+  } else if (s.phase === "Live" && c.action === "submit" && last)
     s.phase = "Review";
   else if (s.phase === "Review" && c.action === "publish")
     s.phase = "Published";
-  else throw new ConflictException("Action unavailable");
+  else
+    throw new ConflictException(c.action + " is unavailable while " + s.phase);
   s.version++;
   return s;
 }
-export function view(s: State) {
-  return { ...s, ...analyse(s) };
+export function view(s: State, of: Score = score) {
+  return { ...s, ...analyse(of, s) };
 }

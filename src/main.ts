@@ -25,7 +25,9 @@ import { hostname } from "node:os";
 import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
 import { Command, Login } from "./show";
-import { score, model, recommend, analyse, inspect, options } from "./stage";
+import { score, model, analyse, perform } from "./stage";
+import { Planner } from "./planner";
+const planner = new Planner(score, model);
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
@@ -102,7 +104,7 @@ class ConsoleApi {
     @Param("id") id: string,
     @Query("at") at?: string,
   ) {
-    return recommend(
+    return planner.report(
       await this.ledger.read(id, at === undefined ? undefined : Number(at)),
     );
   }
@@ -114,14 +116,14 @@ class ConsoleApi {
       id,
       at === undefined ? undefined : Number(at),
     );
-    return { ...analyse(s), targets: options(s) };
+    return { ...analyse(score, s), ...planner.choices(s) };
   }
   @Post("show/:id/check") async check(
     @Param("id") id: string,
     @Body() input: { target: number[]; stall?: number },
   ) {
     const s = await this.ledger.read(id);
-    return { frame: inspect(s, input.target, input.stall) };
+    return perform(score, model, s, input.target, input.stall);
   }
   @Get("show/:id") state(@Param("id") id: string, @Query("at") at?: string) {
     return this.ledger.read(id, at === undefined ? undefined : Number(at));

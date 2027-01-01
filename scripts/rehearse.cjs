@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const { opening } = require("../dist/show");
-const { score, inspect, project } = require("../dist/stage");
+const { score, model, perform, project } = require("../dist/stage");
 const input = JSON.parse(
   fs.readFileSync(process.argv[2] || "data/premiere.json"),
 );
@@ -32,9 +32,21 @@ function follow(state, stall, trace) {
       outcome === -1
         ? stall
         : { tick: t + 1, label: String.fromCharCode(65 + outcome) };
-    const next = inspect(state, target, outcome);
-    if (!next) {
-      traces.push({ stall: event, trace, stoppedAt: t + 1, closed: false });
+    const { frame: next, reasons } = perform(
+      score,
+      model,
+      state,
+      target,
+      outcome,
+    );
+    if (!next || reasons.length) {
+      traces.push({
+        stall: event,
+        trace,
+        stoppedAt: t + 1,
+        reasons,
+        closed: false,
+      });
       continue;
     }
     const masks = project(next.cells);
