@@ -12,11 +12,11 @@ Node.js 22.12 or later is needed. No database has to be installed: this profile 
 
 Open http://127.0.0.1:3000 in three separate browser windows or profiles and use the same show name on each.
 
-| Desk | Local password | Does |
-|---|---|---|
+| Desk     | Local password | Does                                          |
+| -------- | -------------- | --------------------------------------------- |
 | director | director-local | opens, queues targets, submits, writes scores |
-| operator | operator-local | records what really happened |
-| critic | critic-local | verifies and publishes |
+| operator | operator-local | records what really happened                  |
+| critic   | critic-local   | verifies and publishes                        |
 
 For The Ferryman, stop the server and start it with `SCORE=tide DB_FILE=tide.sqlite npm start` (PowerShell: `$env:SCORE="tide"; $env:DB_FILE="tide.sqlite"; npm start`).
 
@@ -33,19 +33,19 @@ Passwords are in the generated `.env`. The application is at http://127.0.0.1:80
 
 ## Commands
 
-| Command | Result |
-|---|---|
-| `npm test` | all tests; set `TEST_DATABASE_URL` and `TEST_REDIS_URL` to use real PostgreSQL and Redis |
-| `npm run train`, `npm run evaluate` | lighting model and its final figures |
-| `node scripts/certify.cjs data/orbit.json exports/c.json` | exports the policy certificate |
-| `node scripts/verify.cjs exports/c.json data/orbit.json data/model.json` | checks it without the planner |
-| `node scripts/concession.cjs data/orbit.json --matinee` | smallest set of pixel edits |
-| `node scripts/field.cjs data/premiere.json premiere` | plays a command file, exports its journal |
-| `node scripts/replay.cjs exports/premiere.json 4` | rebuilds version 4 from the journal |
-| `node scripts/reconcile.cjs` | replays every show in `DATABASE_URL` |
-| `node scripts/load.cjs` | 1,000-operation workload |
-| `node scripts/cases.cjs` | the comparisons in the report |
-| `bash ops/evidence.sh` | distributed exercises against the running stack |
+| Command                                                                  | Result                                                                                   |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `npm test`                                                               | all tests; set `TEST_DATABASE_URL` and `TEST_REDIS_URL` to use real PostgreSQL and Redis |
+| `npm run train`, `npm run evaluate`                                      | lighting model and its final figures                                                     |
+| `node scripts/certify.cjs data/orbit.json exports/c.json`                | exports the policy certificate                                                           |
+| `node scripts/verify.cjs exports/c.json data/orbit.json data/model.json` | checks it without the planner                                                            |
+| `node scripts/concession.cjs data/orbit.json --matinee`                  | smallest set of pixel edits                                                              |
+| `node scripts/field.cjs data/premiere.json premiere`                     | plays a command file, exports its journal                                                |
+| `node scripts/replay.cjs exports/premiere.json 4`                        | rebuilds version 4 from the journal                                                      |
+| `node scripts/reconcile.cjs`                                             | replays every show in `DATABASE_URL`                                                     |
+| `node scripts/load.cjs`                                                  | 1,000-operation workload                                                                 |
+| `node scripts/cases.cjs`                                                 | the comparisons in the report                                                            |
+| `bash ops/evidence.sh`                                                   | distributed exercises against the running stack                                          |
 
 ## Where things are
 

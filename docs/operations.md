@@ -29,9 +29,9 @@ Starter shows that contain a stall may report a divergence after upgrade, becaus
 
 ## Alerts
 
-| Alert | Condition | Look at | First response | Recovered when |
-|---|---|---|---|---|
-| RedundancyLost | fewer than 2 replicas up for 15 s | Replica health, `docker compose ps` | `docker compose up -d east west` | both up, both seen in `X-Node` |
+| Alert           | Condition                                        | Look at                                       | First response                   | Recovered when                            |
+| --------------- | ------------------------------------------------ | --------------------------------------------- | -------------------------------- | ----------------------------------------- |
+| RedundancyLost  | fewer than 2 replicas up for 15 s                | Replica health, `docker compose ps`           | `docker compose up -d east west` | both up, both seen in `X-Node`            |
 | AudienceWaiting | read p95 above 500 ms, or over 1% 5xx, for 1 min | p95 latency, failure rate, logs by request id | check PostgreSQL, then the cache | p95 below 300 ms and under 0.5% for 2 min |
 
 ## Follow one decision
