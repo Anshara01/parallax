@@ -1,0 +1,1158 @@
+{
+ "ferryman": {
+  "recorded": [
+   {
+    "beat": 1,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": 1,
+    "cells": [
+     1,
+     8,
+     13
+    ],
+    "energy": 2,
+    "loss": 116,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 2,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 3,
+    "loss": 374,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 3,
+    "target": [
+     10,
+     16,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     10,
+     16,
+     13
+    ],
+    "energy": 7,
+    "loss": 604,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 4,
+    "target": [
+     10,
+     16,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     10,
+     16,
+     13
+    ],
+    "energy": 7,
+    "loss": 737,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 5,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 11,
+    "loss": 1323,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 6,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 11,
+    "loss": 1417,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 7,
+    "target": [
+     0,
+     8,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     0,
+     8,
+     13
+    ],
+    "energy": 13,
+    "loss": 1614,
+    "fault": true,
+    "reasons": []
+   },
+   {
+    "beat": 8,
+    "target": [
+     0,
+     8,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     0,
+     8,
+     13
+    ],
+    "energy": 13,
+    "loss": 1686,
+    "fault": true,
+    "reasons": []
+   }
+  ],
+  "clear": [
+   {
+    "beat": 1,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 2,
+    "loss": 197,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 2,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 2,
+    "loss": 354,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 3,
+    "target": [
+     10,
+     16,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     10,
+     16,
+     13
+    ],
+    "energy": 6,
+    "loss": 584,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 4,
+    "target": [
+     10,
+     16,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     10,
+     16,
+     13
+    ],
+    "energy": 6,
+    "loss": 717,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 5,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 10,
+    "loss": 1303,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 6,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "energy": 10,
+    "loss": 1397,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 7,
+    "target": [
+     0,
+     8,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     0,
+     8,
+     13
+    ],
+    "energy": 12,
+    "loss": 1594,
+    "fault": false,
+    "reasons": []
+   },
+   {
+    "beat": 8,
+    "target": [
+     0,
+     8,
+     13
+    ],
+    "outcome": -1,
+    "cells": [
+     0,
+     8,
+     13
+    ],
+    "energy": 12,
+    "loss": 1666,
+    "fault": false,
+    "reasons": []
+   }
+  ],
+  "firstDivergence": 1,
+  "firstReturn": 2,
+  "continuationsAtReturn": {
+   "recorded": {
+    "possible": 65,
+    "guaranteed": [
+     {
+      "target": [
+       1,
+       16,
+       13
+      ],
+      "value": [
+       10,
+       1156
+      ]
+     },
+     {
+      "target": [
+       10,
+       7,
+       13
+      ],
+      "value": [
+       10,
+       1156
+      ]
+     },
+     {
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "value": [
+       10,
+       1159
+      ]
+     },
+     {
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "value": [
+       10,
+       1224
+      ]
+     },
+     {
+      "target": [
+       1,
+       16,
+       10
+      ],
+      "value": [
+       12,
+       1375
+      ]
+     },
+     {
+      "target": [
+       1,
+       16,
+       12
+      ],
+      "value": [
+       12,
+       1375
+      ]
+     },
+     {
+      "target": [
+       10,
+       7,
+       14
+      ],
+      "value": [
+       12,
+       1375
+      ]
+     },
+     {
+      "target": [
+       10,
+       7,
+       16
+      ],
+      "value": [
+       12,
+       1375
+      ]
+     },
+     {
+      "target": [
+       1,
+       16,
+       14
+      ],
+      "value": [
+       12,
+       1541
+      ]
+     },
+     {
+      "target": [
+       10,
+       7,
+       12
+      ],
+      "value": [
+       12,
+       1541
+      ]
+     },
+     {
+      "target": [
+       1,
+       16,
+       4
+      ],
+      "value": [
+       14,
+       1375
+      ]
+     },
+     {
+      "target": [
+       10,
+       7,
+       4
+      ],
+      "value": [
+       14,
+       1375
+      ]
+     },
+     {
+      "target": [
+       1,
+       4,
+       16
+      ],
+      "value": [
+       14,
+       1673
+      ]
+     },
+     {
+      "target": [
+       4,
+       7,
+       10
+      ],
+      "value": [
+       14,
+       1673
+      ]
+     },
+     {
+      "target": [
+       4,
+       16,
+       13
+      ],
+      "value": [
+       14,
+       1673
+      ]
+     },
+     {
+      "target": [
+       10,
+       4,
+       13
+      ],
+      "value": [
+       14,
+       1673
+      ]
+     }
+    ]
+   },
+   "clear": {
+    "possible": 65,
+    "guaranteed": [
+     {
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "value": [
+       12,
+       1198
+      ]
+     }
+    ]
+   }
+  },
+  "targetsRefusedLive": []
+ },
+ "fixedTwins": {
+  "endings": [
+   {
+    "stall": "none",
+    "result": "success",
+    "pair": [
+     12,
+     1950
+    ]
+   },
+   {
+    "stall": "A at beat 7",
+    "result": "success",
+    "pair": [
+     13,
+     1923
+    ]
+   },
+   {
+    "stall": "B at beat 7",
+    "result": "success",
+    "pair": [
+     13,
+     1923
+    ]
+   },
+   {
+    "stall": "A at beat 5",
+    "result": "success",
+    "pair": [
+     14,
+     1863
+    ]
+   },
+   {
+    "stall": "B at beat 5",
+    "result": "success",
+    "pair": [
+     14,
+     2056
+    ]
+   },
+   {
+    "stall": "A at beat 3",
+    "result": "success",
+    "pair": [
+     14,
+     1947
+    ]
+   },
+   {
+    "stall": "B at beat 3",
+    "result": "success",
+    "pair": [
+     14,
+     1826
+    ]
+   },
+   {
+    "stall": "A at beat 1",
+    "result": "success",
+    "pair": [
+     13,
+     1970
+    ]
+   },
+   {
+    "stall": "B at beat 1",
+    "result": "success",
+    "pair": [
+     13,
+     1970
+    ]
+   }
+  ],
+  "earliestDifference": {
+   "beat": 3,
+   "stall": "A at beat 1",
+   "fixed": [
+    12,
+    14,
+    16
+   ],
+   "policy": [
+    12,
+    5,
+    16
+   ]
+  }
+ },
+ "fixedFerryman": {
+  "endings": [
+   {
+    "stall": "none",
+    "result": "success",
+    "pair": [
+     12,
+     1666
+    ]
+   },
+   {
+    "stall": "A at beat 7",
+    "result": "success",
+    "pair": [
+     13,
+     1639
+    ]
+   },
+   {
+    "stall": "B at beat 7",
+    "result": "success",
+    "pair": [
+     13,
+     1639
+    ]
+   },
+   {
+    "stall": "A at beat 5",
+    "result": "success",
+    "pair": [
+     14,
+     1579
+    ]
+   },
+   {
+    "stall": "B at beat 5",
+    "result": "success",
+    "pair": [
+     14,
+     1579
+    ]
+   },
+   {
+    "stall": "A at beat 3",
+    "result": "success",
+    "pair": [
+     14,
+     1663
+    ]
+   },
+   {
+    "stall": "B at beat 3",
+    "result": "success",
+    "pair": [
+     14,
+     1663
+    ]
+   },
+   {
+    "stall": "A at beat 1",
+    "result": "success",
+    "pair": [
+     13,
+     1686
+    ]
+   },
+   {
+    "stall": "B at beat 1",
+    "result": "success",
+    "pair": [
+     13,
+     1686
+    ]
+   }
+  ],
+  "earliestDifference": {
+   "beat": 3,
+   "stall": "A at beat 1",
+   "fixed": [
+    10,
+    16,
+    13
+   ],
+   "policy": [
+    1,
+    16,
+    13
+   ]
+  }
+ },
+ "twins": {
+  "placements": [
+   {
+    "beat": 2,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 4,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 6,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 8,
+    "occupied": 1,
+    "labelled": 6
+   }
+  ],
+  "withoutStall": true,
+  "guaranteed": true,
+  "value": [
+   14,
+   2029
+  ],
+  "verifier": {
+   "valid": true,
+   "legal": true,
+   "optimal": true,
+   "feasible": true,
+   "value": [
+    14,
+    2029
+   ],
+   "checked": 314
+  },
+  "edits": [],
+  "reason": null,
+  "revisedValue": [
+   14,
+   2029
+  ]
+ },
+ "ferrymanScore": {
+  "placements": [
+   {
+    "beat": 2,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 4,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 6,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 8,
+    "occupied": 1,
+    "labelled": 6
+   }
+  ],
+  "withoutStall": true,
+  "guaranteed": true,
+  "value": [
+   14,
+   1552
+  ],
+  "verifier": {
+   "valid": true,
+   "legal": true,
+   "optimal": true,
+   "feasible": true,
+   "value": [
+    14,
+    1552
+   ],
+   "checked": 557
+  },
+  "edits": [],
+  "reason": null,
+  "revisedValue": [
+   14,
+   1552
+  ]
+ },
+ "matinee": {
+  "placements": [
+   {
+    "beat": 1,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 4,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 6,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 8,
+    "occupied": 1,
+    "labelled": 6
+   }
+  ],
+  "withoutStall": true,
+  "guaranteed": false,
+  "value": null,
+  "verifier": {
+   "valid": true,
+   "legal": true,
+   "optimal": true,
+   "feasible": false,
+   "value": null,
+   "checked": 840
+  },
+  "edits": [
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    2,
+    2
+   ],
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    5
+   ]
+  ],
+  "reason": null,
+  "revisedValue": [
+   14,
+   2135
+  ]
+ },
+ "ferrymanOnePixel": {
+  "change": "beat 4, East, pixel 3 added",
+  "score": {
+   "title": "The Ferryman",
+   "home": [
+    0,
+    8,
+    13
+   ],
+   "blocked": [
+    5,
+    11
+   ],
+   "seal": [
+    0,
+    4,
+    8
+   ],
+   "haze": [
+    2,
+    12,
+    4,
+    10,
+    20,
+    6,
+    2,
+    3
+   ],
+   "cues": [
+    {
+     "tick": 2,
+     "masks": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       1,
+       4,
+       7
+      ]
+     ]
+    },
+    {
+     "tick": 4,
+     "masks": [
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       4,
+       5
+      ],
+      [
+       1,
+       4,
+       7
+      ]
+     ]
+    },
+    {
+     "tick": 6,
+     "masks": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       1,
+       4,
+       7
+      ]
+     ]
+    },
+    {
+     "tick": 8,
+     "masks": [
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       4,
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  "placements": [
+   {
+    "beat": 2,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 4,
+    "occupied": 0,
+    "labelled": 0
+   },
+   {
+    "beat": 6,
+    "occupied": 1,
+    "labelled": 6
+   },
+   {
+    "beat": 8,
+    "occupied": 1,
+    "labelled": 6
+   }
+  ],
+  "withoutStall": false,
+  "guaranteed": false,
+  "value": null,
+  "verifier": {
+   "valid": true,
+   "legal": true,
+   "optimal": true,
+   "feasible": false,
+   "value": null,
+   "checked": 97
+  },
+  "edits": [
+   [
+    4,
+    0,
+    3
+   ]
+  ],
+  "reason": null,
+  "revisedValue": [
+   14,
+   1552
+  ]
+ },
+ "tampered": {
+  "entry": "0|0|0,2,16",
+  "original": {
+   "target": [
+    3,
+    5,
+    16
+   ],
+   "value": [
+    14,
+    2029
+   ],
+   "next": {
+    "0": "1|1|0,5,16",
+    "1": "1|1|3,2,16",
+    "-1": "1|0|3,5,16"
+   }
+  },
+  "alteredLoss": [
+   14,
+   1929
+  ],
+  "verifier": {
+   "valid": false,
+   "legal": false,
+   "optimal": false,
+   "rejected": "value should be 14,2029",
+   "at": "0|0|0,2,16"
+  }
+ },
+ "lights": {
+  "The Twins": [
+   {
+    "model": "linear-r0.1-cc837304/5d22a65802d6197d",
+    "target": [
+     3,
+     5,
+     16
+    ],
+    "guaranteed": [
+     14,
+     2029
+    ],
+    "uninterruptedTargets": [
+     "3,5,16",
+     "3,5,16",
+     "12,14,16",
+     "12,14,16",
+     "3,5,16",
+     "3,5,16",
+     "0,2,16",
+     "0,2,16"
+    ],
+    "states": 314,
+    "milliseconds": 27.68
+   },
+   {
+    "model": "quadratic-r0.1-cc837304/0195246b77dd9db1",
+    "target": [
+     3,
+     5,
+     16
+    ],
+    "guaranteed": [
+     14,
+     1968
+    ],
+    "uninterruptedTargets": [
+     "3,5,16",
+     "3,5,16",
+     "12,14,16",
+     "12,14,16",
+     "3,5,16",
+     "3,5,16",
+     "0,2,16",
+     "0,2,16"
+    ],
+    "states": 314,
+    "milliseconds": 18.93
+   }
+  ],
+  "The Ferryman": [
+   {
+    "model": "linear-r0.1-cc837304/5d22a65802d6197d",
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "guaranteed": [
+     14,
+     1552
+    ],
+    "uninterruptedTargets": [
+     "1,7,13",
+     "1,7,13",
+     "10,16,13",
+     "10,16,13",
+     "1,7,13",
+     "1,7,13",
+     "0,8,13",
+     "0,8,13"
+    ],
+    "states": 557,
+    "milliseconds": 33.77
+   },
+   {
+    "model": "quadratic-r0.1-cc837304/0195246b77dd9db1",
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "guaranteed": [
+     14,
+     1483
+    ],
+    "uninterruptedTargets": [
+     "1,7,13",
+     "1,7,13",
+     "10,16,13",
+     "10,16,13",
+     "1,7,13",
+     "1,7,13",
+     "0,8,13",
+     "0,8,13"
+    ],
+    "states": 557,
+    "milliseconds": 36.14
+   }
+  ]
+ },
+ "impatient": {
+  "firstDifference": {
+   "tick": 0,
+   "greedy": [
+    6,
+    13,
+    5
+   ],
+   "preferred": [
+    15,
+    14,
+    5
+   ]
+  },
+  "branches": 9,
+  "failures": [
+   {
+    "branch": "beat 3 stall A",
+    "outcome": "cue differs on East; cue differs on West",
+    "tick": 3
+   },
+   {
+    "branch": "beat 2 stall A",
+    "outcome": "no legal move",
+    "tick": 2
+   }
+  ]
+ }
+}
