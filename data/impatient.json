@@ -1,0 +1,17 @@
+{
+  "title": "The Impatient Director",
+  "home": [6, 14, 2],
+  "blocked": [11, 1],
+  "seal": [1, 6],
+  "haze": [2, 12, 4, 10, 20, 6],
+  "cues": [
+    {
+      "tick": 3,
+      "masks": [
+        [2, 4],
+        [1, 4, 5],
+        [4, 5, 7]
+      ]
+    }
+  ]
+}

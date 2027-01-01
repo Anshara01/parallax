@@ -260,3 +260,18 @@ test("an accepted concession makes the matinee performable", () => {
   assert.equal(r.edits.length, 6);
   assert.ok(new Planner(r.score, model).solve());
 });
+test("chasing the next picture can lose a show the policy keeps", () => {
+  const s = require("../data/impatient.json"),
+    p = new Planner(s, model);
+  assert.ok(p.solve());
+  assert.ok(p.compareGreedy().failures.length > 0);
+});
+test("five equal bands: one belongs to the last, empty bands are marked", () => {
+  const { assess } = require("../scripts/lighting.cjs");
+  const at = (p) =>
+    assess({ kind: "constant", w: [p] }, [
+      { contrast: 0, focus: 0, haze: 0, visible: 1 },
+    ]).bands.map((b) => b.n);
+  assert.deepEqual(at(1), [0, 0, 0, 0, 1]);
+  assert.deepEqual(at(0.2), [0, 1, 0, 0, 0]);
+});
