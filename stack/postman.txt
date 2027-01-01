@@ -1,0 +1,125 @@
+newman
+
+Parallax
+
+Root No session is 401
+  GET http://127.0.0.1:8080/api/score [401 Unauthorized, 489B, 18ms]
+  Pass  status 401
+
+Root Sign in as director
+  POST http://127.0.0.1:8080/login [201 Created, 695B, 78ms]
+  Pass  status 201
+
+Root Score
+  GET http://127.0.0.1:8080/api/score [200 OK, 1.12kB, 6ms]
+  Pass  status 200
+
+Root Open
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896 [201 Created, 785B, 14ms]
+  Pass  status 201
+
+Root Stale version is 409
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896 [409 Conflict, 515B, 8ms]
+  Pass  status 409
+
+Root Unknown field is 400
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896 [400 Bad Request, 508B, 6ms]
+  Pass  status 400
+
+Root Director cannot record: 403
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896 [403 Forbidden, 504B, 7ms]
+  Pass  status 403
+
+Root Plan
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/plan [200 OK, 1.64kB, 11ms]
+  Pass  status 200
+  Pass  feasible
+
+Root Analysis
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/analysis [200 OK, 855B, 12ms]
+  Pass  status 200
+
+Root Private preview
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896/check [201 Created, 727B, 6ms]
+  Pass  status 201
+
+Root Queue the preferred target
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896 [201 Created, 794B, 9ms]
+  Pass  status 201
+
+Root Sign in as operator
+  POST http://127.0.0.1:8080/login [201 Created, 695B, 73ms]
+  Pass  status 201
+
+Root Record full execution
+  POST http://127.0.0.1:8080/api/show/postman-1798778930896 [201 Created, 802B, 8ms]
+  Pass  status 201
+
+Root Sign in as critic
+  POST http://127.0.0.1:8080/login [201 Created, 690B, 73ms]
+  Pass  status 201
+
+Root Show
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896 [200 OK, 805B, 25ms]
+  Pass  status 200
+
+Root Opening state
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896?at=0 [200 OK, 788B, 6ms]
+  Pass  status 200
+
+Root Version beyond the latest is 400
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896?at=99 [400 Bad Request, 490B, 4ms]
+  Pass  status 400
+
+Root Journal
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/events [200 OK, 1.75kB, 4ms]
+  Pass  status 200
+  Pass  three decisions
+
+Root Certificate
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/certificate [200 OK, 10.15kB, 6ms]
+  Pass  status 200
+
+Root Comparison
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/comparison [200 OK, 485B, 204ms]
+  Pass  status 200
+
+Root Concession
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/concession [200 OK, 1.05kB, 383ms]
+  Pass  status 200
+
+Root Review
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896/review [200 OK, 1.05kB, 60ms]
+  Pass  status 200
+
+Root Caretaker
+  POST http://127.0.0.1:8080/api/caretaker [201 Created, 765B, 5ms]
+  Pass  status 201
+
+Root Sign out
+  POST http://127.0.0.1:8080/logout [201 Created, 401B, 6ms]
+  Pass  status 201
+
+Root Signed-out token is 401
+  GET http://127.0.0.1:8080/api/show/postman-1798778930896 [401 Unauthorized, 489B, 3ms]
+  Pass  status 401
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                25 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                25 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                27 |                0 |
+------------------------------------------------------------------
+| total run duration: 1403ms                                     |
+------------------------------------------------------------------
+| total data received: 19.24kB (approx)                          |
+------------------------------------------------------------------
+| average response time: 41ms [min: 3ms, max: 383ms, s.d.: 81ms] |
+------------------------------------------------------------------

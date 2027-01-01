@@ -1,0 +1,18 @@
+{
+  "show": "trace-1798779064538",
+  "request": "10349780-b424-4cc0-a716-0adb672b468c",
+  "replica": "east",
+  "status": 201,
+  "key": "2380f769-312a-4072-b0fc-f6ff603aabd8",
+  "journal": {
+    "seq": 549,
+    "version": 1,
+    "key": "2380f769-312a-4072-b0fc-f6ff603aabd8",
+    "at": "2027-01-01T04:51:04.551Z"
+  }
+}
+edge log:
+2027-01-01T04:51:04+00:00 node=172.18.0.6:3000 status=201 request=10349780-b424-4cc0-a716-0adb672b468c seconds=0.011 "POST /api/show/trace-1798779064538"
+replica log:
+{"at":"2027-01-01T04:51:04.552Z","node":"east","request":"10349780-b424-4cc0-a716-0adb672b468c","decision":"open","show":"trace-1798779064538","version":1,"actor":"director","replayed":false}
+{"at":"2027-01-01T04:51:04.552Z","node":"east","request":"10349780-b424-4cc0-a716-0adb672b468c","method":"POST","path":"/api/show/trace-1798779064538","status":201,"seconds":0.010331977}

@@ -1,0 +1,59 @@
+{
+  "when": "2027-01-01T04:48:52.590Z",
+  "seed": 241802,
+  "operations": 1000,
+  "clients": 20,
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 2,
+    "memoryGb": 8
+  },
+  "shows": 20,
+  "mix": {
+    "live read": 615,
+    "decision": 262,
+    "history read": 100,
+    "deliberate conflict": 23
+  },
+  "seconds": 3.349,
+  "throughput": 298.6,
+  "liveRead": {
+    "ok": 615,
+    "p50": 41.03,
+    "p95": 120.74
+  },
+  "historyRead": {
+    "ok": 100,
+    "p50": 39.96,
+    "p95": 98.58
+  },
+  "decision": {
+    "ok": 262,
+    "p50": 86.18,
+    "p95": 248.8
+  },
+  "responsesByReplica": {
+    "east": 500,
+    "west": 500
+  },
+  "statuses": {
+    "200": 715,
+    "201": 262,
+    "409": 23
+  },
+  "deliberateConflicts": 23,
+  "unexpectedFailures": 0,
+  "failureRate": 0,
+  "interruption": {
+    "bothAnswering": "2027-01-01T04:48:57.053Z"
+  },
+  "reconciliation": {
+    "decisions": 262,
+    "acknowledged": 262,
+    "acknowledgedButMissing": 0,
+    "unacknowledged": [],
+    "retried": 0,
+    "journalKeys": 262,
+    "unexplainedJournalKeys": 0
+  }
+}
