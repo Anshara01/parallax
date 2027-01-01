@@ -232,26 +232,26 @@ test("verifier rejects altered certificates", () => {
   assert.match(verify(fresh(), tide, model).rejected, /another score/);
 });
 test("smallest edits match brute force", () => {
+  // Damage winnable shows by one or two pixels, then search for the repair.
   let compared = 0;
-  for (const s of shows(16)) {
-    if (oracle(s)) {
-      assert.deepEqual(smallestEdits(s, model).edits, []);
-      continue;
-    }
-    const all = [0, 1, 2].flatMap((k) =>
-      Array.from({ length: S.SIZES[k] }, (_, p) => [2, k, p]),
+  const all = [0, 1, 2].flatMap((k) =>
+    Array.from({ length: S.SIZES[k] }, (_, p) => [2, k, p]),
+  );
+  for (const [n, good] of shows(40).entries()) {
+    if (compared >= 8 || !oracle(good)) continue;
+    const bad = applyEdits(
+      good,
+      n % 2 ? [all[n % 21]] : [all[n % 21], all[(n + 7) % 21]],
     );
-    let brute = all.map((e) => [e]).find((e) => oracle(applyEdits(s, e)));
+    let brute = oracle(bad) ? [] : null;
+    brute ??= all.map((e) => [e]).find((e) => oracle(applyEdits(bad, e)));
     for (let i = 0; !brute && i < all.length; i++)
       for (let j = i + 1; !brute && j < all.length; j++)
-        if (oracle(applyEdits(s, [all[i], all[j]]))) brute = [all[i], all[j]];
-    const mine = smallestEdits(s, model).edits;
-    if (brute) {
-      assert.deepEqual(mine, brute, JSON.stringify(s));
-      compared++;
-    } else assert.ok(!mine || mine.length > 2);
+        if (oracle(applyEdits(bad, [all[i], all[j]]))) brute = [all[i], all[j]];
+    assert.deepEqual(smallestEdits(bad, model).edits, brute);
+    if (brute.length) compared++;
   }
-  console.log("edit cases compared:", compared);
+  assert.ok(compared >= 4, "repairs compared: " + compared);
 });
 test("an accepted concession makes the matinee performable", () => {
   const s = structuredClone(orbit);
