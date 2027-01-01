@@ -15,6 +15,8 @@ COPY --from=build /opt/parallax/public public
 COPY package.json ./
 COPY scripts scripts
 COPY data data
+# The package manager is not needed at run time and only adds findings.
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /opt/yarn*
 USER node
 EXPOSE 3000
 CMD ["node", "dist/main.js"]
