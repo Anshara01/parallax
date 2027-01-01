@@ -62,7 +62,7 @@ jobs:
         run: |
           mkdir -p evidence/stack
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --quiet \
-            --severity HIGH,CRITICAL --ignore-unfixed --format table parallax:local > evidence/stack/image-scan.txt
+            --severity HIGH,CRITICAL --ignore-unfixed --format table --table-mode detailed parallax:local > evidence/stack/image-scan.txt
       - name: Start the stack
         run: |
           docker compose up -d --no-build
@@ -102,7 +102,8 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          exec > >(tee evidence/stack/publish.txt) 2>&1
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.repository_owner }}" --password-stdin
           docker tag parallax:local $repo:$GITHUB_SHA
           docker push $repo:$GITHUB_SHA
           ref=$(docker inspect --format='{{index .RepoDigests 0}}' $repo:$GITHUB_SHA)

@@ -118,7 +118,8 @@ async function once(row, role, path, body) {
       const path = "api/show/" + p.show;
       for (const s of p.steps) {
         if (done >= TOTAL * 0.3) shell("stop");
-        if (done >= TOTAL * 0.6) shell("start");
+        // Restarting before the stop has finished would do nothing.
+        if (done >= TOTAL * 0.6 && events.stop?.finished) shell("start");
         if (s.kind === "live read")
           await once({ kind: s.kind }, "critic", path);
         else if (s.kind === "history read")
@@ -165,6 +166,10 @@ async function once(row, role, path, body) {
     }),
   );
   const seconds = (Date.now() - start) / 1000;
+  for (let i = 0; arg("stop") && !events.stop?.finished && i < 60; i++)
+    await wait(500);
+  shell("start"); // in case the workload ended first
+
   for (let i = 0; arg("start") && !events.start?.finished && i < 60; i++)
     await wait(1000);
   // After the restore both replicas must answer again.

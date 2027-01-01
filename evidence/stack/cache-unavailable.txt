@@ -1,0 +1,5 @@
+cold read                  version 0 7.18 ms
+warm read                  version 0 5.76 ms
+decision acknowledged      version 1
+first read after decision  version 1 6.49 ms
+warm read again            version 1 7.71 ms
