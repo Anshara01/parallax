@@ -1,21 +1,54 @@
-const rows = require("../data/studio.json");
-const x = (s) => [1, s.contrast / 100, s.focus / 100, s.haze / 25];
-const w = [0, 0, 0, 0];
-const predict = (s) =>
-  1 / (1 + Math.exp(-x(s).reduce((a, b, i) => a + b * w[i], 0)));
-const train = rows.filter((r) => r.batch <= 90);
-for (let epoch = 0; epoch < 160; epoch++)
-  for (const s of train) {
-    let delta = s.visible - predict(s);
-    x(s).forEach((v, i) => (w[i] += 0.025 * v * delta));
-  }
-const validation = rows.filter((s) => s.batch > 90);
-const brier =
-  validation.reduce((a, s) => a + (s.visible - predict(s)) ** 2, 0) /
-  validation.length;
-const model = { version: "logit-1", w, brier, trainingRows: train.length };
-require("node:fs").writeFileSync(
-  "data/model.json",
-  JSON.stringify(model, null, 2),
+// npm run train: fit on sessions 1-75, choose on 76-90, refit on 1-90.
+// Sessions 91-140 are not read here. The result is deterministic.
+const fs = require("node:fs");
+const { pick, mean, fit, assess, dataHash } = require("./lighting.cjs");
+const out = process.argv[2] || "data/model.json";
+const train = pick(1, 75),
+  select = pick(76, 90),
+  both = pick(1, 90);
+const candidates = [];
+for (const kind of ["linear", "quadratic"])
+  for (const ridge of [0.1, 1, 10])
+    candidates.push({
+      kind,
+      ridge,
+      brier: assess({ kind, w: fit(kind, train, ridge) }, select).brier,
+    });
+const constant = assess(
+  { kind: "constant", w: [mean(train.map((r) => r.visible))] },
+  select,
+).brier;
+candidates.sort((a, b) => a.brier - b.brier);
+const best = candidates[0];
+const describe = (kind, ridge) => ({
+  version: kind + "-r" + ridge + "-" + dataHash.slice(0, 8),
+  kind,
+  w: fit(kind, both, ridge),
+  ridge,
+  features:
+    kind === "quadratic"
+      ? "1,c,f,h,c2,f2,h2,cf,ch,fh with c=contrast/100 f=focus/100 h=haze/25"
+      : "1,c,f,h with c=contrast/100 f=focus/100 h=haze/25",
+  data: dataHash,
+  fitted: "sessions 1-75",
+  selected: "sessions 76-90",
+  refitted: "sessions 1-90",
+  trainingRows: both.length,
+  selectionBrier: candidates.find((c) => c.kind === kind && c.ridge === ridge)
+    .brier,
+});
+const model = describe(best.kind, best.ridge);
+fs.writeFileSync(out, JSON.stringify(model, null, 2) + "\n");
+// The best model of the other family is kept for the two-model comparison.
+const other = candidates.find((c) => c.kind !== best.kind);
+fs.writeFileSync(
+  out.replace(/\.json$/, "-alternative.json"),
+  JSON.stringify(describe(other.kind, other.ridge), null, 2) + "\n",
 );
-console.log(model);
+console.log(
+  JSON.stringify(
+    { selection: { constant, candidates }, chosen: model },
+    null,
+    2,
+  ),
+);

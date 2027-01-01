@@ -18,6 +18,7 @@ import {
   ValidateIf,
 } from "class-validator";
 import {
+  Model,
   Position,
   Score,
   analyse,
@@ -71,13 +72,29 @@ const AUTHORITY: Record<string, string> = {
 };
 export const roleFor = (action: string) => AUTHORITY[action] ?? "director";
 
-const shared = new Planner(score, model);
+/** What a decision needs to know about the guarantee. */
+export type Judge = {
+  score: Score;
+  model: Model;
+  solvable: () => boolean;
+  admissible: (at: Position, target: number[]) => boolean;
+};
+export function judge(s: Score, m: Model): Judge {
+  const p = new Planner(s, m);
+  return {
+    score: s,
+    model: m,
+    solvable: () => !!p.solve(),
+    admissible: (at, target) => p.admissible(at, target),
+  };
+}
+const shared = judge(score, model);
 /** Pure: returns the next state, or throws and changes nothing. */
 export function decide(
   before: State,
   c: Command,
   actor: string,
-  planner: Planner = shared,
+  rule: Judge = shared,
 ): State {
   checkPayload(c);
   if (roleFor(c.action) !== actor)
@@ -89,16 +106,16 @@ export function decide(
       "Version conflict: the show is at version " + before.version,
     );
   const s = structuredClone(before);
-  const last = s.tick === planner.H;
+  const last = s.tick === rule.score.haze.length;
   if (s.phase === "Dark" && c.action === "open") {
-    if (!planner.solve())
+    if (!rule.solvable())
       throw new ConflictException("This score cannot be guaranteed");
     s.phase = "Live";
   } else if (s.phase === "Live" && c.action === "queue" && !last) {
-    const r = perform(planner.score, planner.model, s, c.target!);
+    const r = perform(rule.score, rule.model, s, c.target!);
     if (!r.legal)
       throw new BadRequestException("Invalid target: " + r.reasons[0]);
-    if (!planner.admissible(s, c.target!))
+    if (!rule.admissible(s, c.target!))
       throw new ConflictException(
         r.reasons.length
           ? "Refused: " + r.reasons.join("; ")
@@ -107,7 +124,7 @@ export function decide(
     s.pending = c.target!;
     s.phase = "Pending";
   } else if (s.phase === "Pending" && c.action === "record") {
-    const r = perform(planner.score, planner.model, s, s.pending, c.stall);
+    const r = perform(rule.score, rule.model, s, s.pending, c.stall);
     if (!r.frame || r.reasons.length)
       throw new BadRequestException("Invalid outcome: " + r.reasons[0]);
     Object.assign(s, r.frame);

@@ -1,0 +1,13 @@
+# Upgrade of a starter database that already holds a published show
+
+Before:
+kept|{"phase":"Published","version":19,"pending":[],"tick":8,"cells":[0,2,16],"energy":12,"loss
+{"migrated":["Baseline1767200000000","Scores1767200000001"]}
+After:
+  id  | version |      score       |   phase   |  prior   
+------+---------+------------------+-----------+----------
+ kept |      19 | ecd2c7d94651171f | Published | [0,2,16]
+(1 row)
+
+19 decisions kept, model logit-1/7734fe3465394107
+{ shows: 1, diverged: 0 }

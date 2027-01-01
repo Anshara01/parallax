@@ -33,6 +33,14 @@ export const score: Score = load(
   process.env.SCORE === "tide" ? "tide" : "orbit",
 );
 export const model: Model = load("model");
+export const nameOf = (m: Model) => m.version + "/" + identity(m);
+/** Every model this release can replay, by the name kept in the journal. */
+export const models = new Map<string, Model>(
+  ["model", "model-alternative", "model-starter"].map((f) => {
+    const m: Model = load(f);
+    return [nameOf(m), m];
+  }),
+);
 
 export const SCREENS = ["East", "West", "Roof"];
 export const SIZES = [6, 6, 9];

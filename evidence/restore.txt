@@ -1,0 +1,5 @@
+# pg_dump of the service-test database restored into a separate database, then replayed
+original:
+{ shows: 12, diverged: 0 }
+restored:
+{ shows: 12, diverged: 0 }

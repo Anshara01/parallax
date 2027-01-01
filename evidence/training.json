@@ -1,0 +1,55 @@
+{
+  "selection": {
+    "constant": 0.24324444444444457,
+    "candidates": [
+      {
+        "kind": "linear",
+        "ridge": 0.1,
+        "brier": 0.1564903947357339
+      },
+      {
+        "kind": "quadratic",
+        "ridge": 0.1,
+        "brier": 0.15654166145693055
+      },
+      {
+        "kind": "linear",
+        "ridge": 1,
+        "brier": 0.15715609854507298
+      },
+      {
+        "kind": "quadratic",
+        "ridge": 1,
+        "brier": 0.15717135575484537
+      },
+      {
+        "kind": "quadratic",
+        "ridge": 10,
+        "brier": 0.16072715174201657
+      },
+      {
+        "kind": "linear",
+        "ridge": 10,
+        "brier": 0.16602696955058224
+      }
+    ]
+  },
+  "chosen": {
+    "version": "linear-r0.1-cc837304",
+    "kind": "linear",
+    "w": [
+      -2.6365921972463275,
+      3.924310293133161,
+      3.133444087751352,
+      -2.432522663700918
+    ],
+    "ridge": 0.1,
+    "features": "1,c,f,h with c=contrast/100 f=focus/100 h=haze/25",
+    "data": "cc8373043c694af7",
+    "fitted": "sessions 1-75",
+    "selected": "sessions 76-90",
+    "refitted": "sessions 1-90",
+    "trainingRows": 1800,
+    "selectionBrier": 0.1564903947357339
+  }
+}
